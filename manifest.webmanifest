@@ -1,0 +1,16 @@
+{
+  "name": "Porto Field Notes",
+  "short_name": "Porto Notes",
+  "description": "An independent Porto city companion with verified places and well-paced itineraries.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2eadb",
+  "theme_color": "#164f6b",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
