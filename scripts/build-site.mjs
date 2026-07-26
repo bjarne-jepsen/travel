@@ -111,7 +111,20 @@ function writeServiceWorker() {
   const app = fs.readFileSync(path.join(root, "assets/app.js"));
   const css = fs.readFileSync(path.join(root, "assets/app.css"));
   const version = crypto.createHash("sha256").update(app).update(css).digest("hex").slice(0, 10);
-  const worker = `const CACHE = "porto-field-notes-${version}";
+  const mediaVersion = crypto
+    .createHash("sha256")
+    .update(responsiveImageManifest.pipelineHash)
+    .update(JSON.stringify(Object.fromEntries(
+      Object.entries(responsiveImageManifest.images).map(([filename, entry]) => [
+        filename,
+        { sourceHash: entry.sourceHash, candidates: entry.candidates },
+      ]),
+    )))
+    .digest("hex")
+    .slice(0, 10);
+  const worker = `const APP_VERSION = "${version}";
+const MEDIA_VERSION = "${mediaVersion}";
+const CACHE = "porto-field-notes-${version}";
 const SAVED_CACHE = "porto-field-notes-saved-v1";
 const SHELL = [
   "/",
@@ -143,8 +156,15 @@ self.addEventListener("activate", (event) => {
 async function syncSavedPlaces(entries) {
   const cache = await caches.open(SAVED_CACHE);
   const versionUrl = new URL("/__porto_saved_cache_version__", self.location.origin).href;
-  const cachedVersion = await cache.match(versionUrl);
-  const refresh = (await cachedVersion?.text()) !== CACHE;
+  const cachedMarker = await cache.match(versionUrl);
+  let cachedVersions = {};
+  try {
+    cachedVersions = await cachedMarker?.json() || {};
+  } catch {
+    // Older workers stored a plain-text marker; treat it as stale once, then migrate it.
+  }
+  const refreshDocuments = cachedVersions.app !== APP_VERSION;
+  const refreshImages = cachedVersions.media !== MEDIA_VERSION;
   const assets = new Set(entries
     .flatMap((entry) => entry.assets)
     .map((asset) => new URL(asset, self.location.origin).href));
@@ -153,21 +173,30 @@ async function syncSavedPlaces(entries) {
   await Promise.all(existing
     .filter((request) => !desired.has(request.url))
     .map((request) => cache.delete(request)));
-  let refreshComplete = true;
+  let documentsComplete = true;
+  let imagesComplete = true;
   await Promise.all(Array.from(assets).map(async (url) => {
-    if (!refresh && await cache.match(url)) return;
+    const isImage = new URL(url).pathname.startsWith("/images/");
+    const shouldRefresh = isImage ? refreshImages : refreshDocuments;
+    if (!shouldRefresh && await cache.match(url)) return;
     try {
       const response = await fetch(url);
       if (response.ok) await cache.put(url, response);
-      else refreshComplete = false;
+      else if (isImage) imagesComplete = false;
+      else documentsComplete = false;
     } catch {
-      refreshComplete = false;
+      if (isImage) imagesComplete = false;
+      else documentsComplete = false;
       // An optional image failure must not prevent the rest of the saved place from being cached.
     }
   }));
-  if (!refresh || refreshComplete) {
-    await cache.put(versionUrl, new Response(CACHE, { headers: { "content-type": "text/plain" } }));
-  }
+  const nextVersions = {
+    app: !refreshDocuments || documentsComplete ? APP_VERSION : cachedVersions.app,
+    media: !refreshImages || imagesComplete ? MEDIA_VERSION : cachedVersions.media,
+  };
+  await cache.put(versionUrl, new Response(JSON.stringify(nextVersions), {
+    headers: { "content-type": "application/json" },
+  }));
 }
 
 self.addEventListener("message", (event) => {

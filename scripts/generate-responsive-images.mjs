@@ -7,7 +7,23 @@ const root = process.cwd();
 const sourceDir = path.join(root, "images");
 const outputDir = path.join(sourceDir, "responsive");
 const manifestPath = path.join(root, "data", "responsive-images.json");
+const runtimeManifestPath = path.join(root, "data", "responsive-candidates.json");
+const manifestVersion = 2;
 const targetWidths = [480, 960, 1440];
+const encoderSettings = {
+  webp: { quality: 78 },
+  jpeg: { quality: 82, mozjpeg: true },
+};
+const pipelineSettings = {
+  version: 1,
+  targetWidths,
+  resize: { withoutEnlargement: true },
+  encoders: encoderSettings,
+};
+const pipelineHash = crypto
+  .createHash("sha256")
+  .update(JSON.stringify(pipelineSettings))
+  .digest("hex");
 const sourcePattern = /\.(webp|jpe?g)$/i;
 
 const hashFile = (filename) =>
@@ -24,9 +40,25 @@ const readManifest = () => {
   try {
     return JSON.parse(fs.readFileSync(manifestPath, "utf8"));
   } catch {
-    return { version: 1, images: {} };
+    return { version: 0, pipelineHash: "", images: {} };
   }
 };
+
+const readRuntimeManifest = () => {
+  try {
+    return JSON.parse(fs.readFileSync(runtimeManifestPath, "utf8"));
+  } catch {
+    return {};
+  }
+};
+
+const manifestMatchesPipeline = (manifest) =>
+  manifest?.version === manifestVersion && manifest?.pipelineHash === pipelineHash;
+
+const runtimeManifestFor = (manifest) =>
+  Object.fromEntries(
+    Object.entries(manifest.images).map(([filename, entry]) => [filename, entry.candidates]),
+  );
 
 const candidatePath = (stem, width, extension) =>
   `/images/responsive/${stem}-${width}${extension}`;
@@ -79,16 +111,21 @@ async function candidateFilesMatch(entry) {
 }
 
 async function writeVariant(input, output, width, extension) {
-  const pipeline = sharp(input).resize({ width, withoutEnlargement: true });
-  if (extension === ".webp") await pipeline.webp({ quality: 78 }).toFile(output);
-  else await pipeline.jpeg({ quality: 82, mozjpeg: true }).toFile(output);
+  const pipeline = sharp(input).resize({ width, ...pipelineSettings.resize });
+  if (extension === ".webp") await pipeline.webp(encoderSettings.webp).toFile(output);
+  else await pipeline.jpeg(encoderSettings.jpeg).toFile(output);
 }
 
 export async function generateResponsiveImages() {
   fs.mkdirSync(outputDir, { recursive: true });
   fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
   const previous = readManifest();
-  const manifest = { version: 1, images: {} };
+  const manifest = {
+    version: manifestVersion,
+    pipelineHash,
+    pipeline: pipelineSettings,
+    images: {},
+  };
   let generated = 0;
   let reused = 0;
 
@@ -99,7 +136,11 @@ export async function generateResponsiveImages() {
     const desired = desiredEntry(filename, await sharp(input).metadata(), hashFile(input));
     manifest.images[filename] = desired;
 
-    if (entryMatches(previous.images?.[filename], desired) && await candidateFilesMatch(desired)) {
+    if (
+      manifestMatchesPipeline(previous) &&
+      entryMatches(previous.images?.[filename], desired) &&
+      await candidateFilesMatch(desired)
+    ) {
       reused += desired.candidates.filter((candidate) =>
         candidate.src.startsWith("/images/responsive/"),
       ).length;
@@ -134,6 +175,7 @@ export async function generateResponsiveImages() {
   }
 
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  fs.writeFileSync(runtimeManifestPath, `${JSON.stringify(runtimeManifestFor(manifest), null, 2)}\n`);
   console.log(
     `Responsive media ready: ${generated} generated, ${reused} reused, ${removed} stale variants removed.`,
   );
@@ -141,12 +183,21 @@ export async function generateResponsiveImages() {
 
 export async function validateResponsiveImages() {
   const manifest = readManifest();
+  const runtimeManifest = readRuntimeManifest();
   const files = sourceFiles();
   const manifestFiles = Object.keys(manifest.images || {}).sort();
   const errors = [];
 
+  if (!manifestMatchesPipeline(manifest)) {
+    errors.push("the manifest version or declared encoder pipeline is stale");
+  }
+
   if (JSON.stringify(files) !== JSON.stringify(manifestFiles)) {
     errors.push("the source-image list does not match the manifest");
+  }
+
+  if (JSON.stringify(runtimeManifest) !== JSON.stringify(runtimeManifestFor(manifest))) {
+    errors.push("the browser candidate manifest is stale");
   }
 
   for (const filename of files) {

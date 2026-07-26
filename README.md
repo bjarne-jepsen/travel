@@ -22,6 +22,7 @@ The preview is served at `http://localhost:4173`.
 - `static-src/` — browser and server rendering entry points
 - `scripts/build-site.mjs` — the reproducible static build
 - `data/responsive-images.json` — generated image dimensions, hashes and valid browser candidates
+- `data/responsive-candidates.json` — lean candidate map bundled into the browser application
 - `images/` — credited source images; generated responsive variants live in `images/responsive/`
 - `places/`, `about/`, root HTML, `assets/app.*`, `manifest.webmanifest`, and `sw.js` — generated deployable output
 

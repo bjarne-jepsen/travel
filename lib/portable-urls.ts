@@ -1,11 +1,9 @@
-import responsiveImages from "../data/responsive-images.json";
+import responsiveCandidates from "../data/responsive-candidates.json";
 
 let staticPrefix = "";
 
 type ResponsiveCandidate = { src: string; width: number };
-type ResponsiveEntry = { candidates: ResponsiveCandidate[] };
-
-const imageManifest = responsiveImages.images as Record<string, ResponsiveEntry>;
+const imageManifest = responsiveCandidates as Record<string, ResponsiveCandidate[]>;
 
 export function setStaticPrefix(prefix: string) {
   staticPrefix = prefix;
@@ -47,5 +45,5 @@ export function responsiveSrcSet(path: string) {
 
 export function responsiveImageCandidates(path: string): ResponsiveCandidate[] {
   const key = path.replace(/^\/+/, "").replace(/^images\//, "");
-  return imageManifest[key]?.candidates || [];
+  return imageManifest[key] || [];
 }

@@ -1,5 +1,26 @@
 {
-  "version": 1,
+  "version": 2,
+  "pipelineHash": "38d5064efb7646f15e37bb23bab46a1fc4ae7f161459367c3ebaa105a1d7d4e2",
+  "pipeline": {
+    "version": 1,
+    "targetWidths": [
+      480,
+      960,
+      1440
+    ],
+    "resize": {
+      "withoutEnlargement": true
+    },
+    "encoders": {
+      "webp": {
+        "quality": 78
+      },
+      "jpeg": {
+        "quality": 82,
+        "mozjpeg": true
+      }
+    }
+  },
   "images": {
     "aduela-editorial.webp": {
       "source": "/images/aduela-editorial.webp",
