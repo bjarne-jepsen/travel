@@ -3,6 +3,17 @@ import "../app/globals.css";
 import { PortoGuide } from "../app/components/PortoGuide";
 import { StaticAbout, StaticNotFound, StaticPlaceDetail } from "./routes";
 import { placeBySlug } from "../data/places";
+import { getSavedPlaces } from "../app/components/SaveButton";
+import { syncSavedPlaceCache } from "../lib/saved-cache";
+
+if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+  navigator.serviceWorker
+    .register("/sw.js")
+    .then(() => syncSavedPlaceCache(getSavedPlaces()))
+    .catch(() => {
+      // Every route remains complete online when service-worker registration is unavailable.
+    });
+}
 
 let path = window.location.pathname.replace(/\/+$/, "") || "/";
 const staticPlace = path.match(/\/places\/([^/]+)(?:\/index\.html)?$/);

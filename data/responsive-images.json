@@ -1,0 +1,885 @@
+{
+  "version": 1,
+  "images": {
+    "aduela-editorial.webp": {
+      "source": "/images/aduela-editorial.webp",
+      "sourceHash": "b9232e6ce12dcb48f7969c0dee1bde5f66e191780e39beef020b7ef32326512a",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/aduela-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/aduela-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/aduela-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "bolhao.webp": {
+      "source": "/images/bolhao.webp",
+      "sourceHash": "faf7bb8fb581c4689aa5e6c0ff58f5a86c4b2a53425e34677bd123ca2174f727",
+      "width": 1920,
+      "height": 1436,
+      "candidates": [
+        {
+          "src": "/images/responsive/bolhao-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/bolhao-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/bolhao-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "cafe-majestic.webp": {
+      "source": "/images/cafe-majestic.webp",
+      "sourceHash": "c9e04d550be7daf99fe80be473b7e61bf606db36cf51a44459206f0d273382e5",
+      "width": 1600,
+      "height": 1070,
+      "candidates": [
+        {
+          "src": "/images/responsive/cafe-majestic-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/cafe-majestic-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/cafe-majestic-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "cafe-santiago-editorial.webp": {
+      "source": "/images/cafe-santiago-editorial.webp",
+      "sourceHash": "5f90eaa400c3313539fcb530d960d846ce9eacffda8b1729d53571617ce72f28",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/cafe-santiago-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/cafe-santiago-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/cafe-santiago-editorial.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "capela-das-almas.webp": {
+      "source": "/images/capela-das-almas.webp",
+      "sourceHash": "fc2094d3b74e35219841f7a0b44122e7b97bd8cc6c455c72c0a2e06281561aba",
+      "width": 1600,
+      "height": 1534,
+      "candidates": [
+        {
+          "src": "/images/responsive/capela-das-almas-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/capela-das-almas-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/capela-das-almas-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "capela-incomum-editorial.webp": {
+      "source": "/images/capela-incomum-editorial.webp",
+      "sourceHash": "4e87b09484780c6c55349b18ae979064367d892f7a4b148c472f7de037661192",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/capela-incomum-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/capela-incomum-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/capela-incomum-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "carmo-church.webp": {
+      "source": "/images/carmo-church.webp",
+      "sourceHash": "ccfb58b58c6c72f3e7b521a496a7dfc2db99db65c119cd2c901710a1ecfc4852",
+      "width": 1023,
+      "height": 710,
+      "candidates": [
+        {
+          "src": "/images/responsive/carmo-church-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/carmo-church-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/carmo-church.webp",
+          "width": 1023
+        }
+      ]
+    },
+    "casa-cha-boa-nova.webp": {
+      "source": "/images/casa-cha-boa-nova.webp",
+      "sourceHash": "bd88fda61db74cfd63258820bdfc5726e738b68e1ee9583f06db678d24c34301",
+      "width": 1920,
+      "height": 1280,
+      "candidates": [
+        {
+          "src": "/images/responsive/casa-cha-boa-nova-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/casa-cha-boa-nova-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/casa-cha-boa-nova-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "casa-da-musica.webp": {
+      "source": "/images/casa-da-musica.webp",
+      "sourceHash": "458bf04b6df6e52697d79b78c8c4910fed19c140a19102a1e1f75450ee69f12e",
+      "width": 1024,
+      "height": 685,
+      "candidates": [
+        {
+          "src": "/images/responsive/casa-da-musica-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/casa-da-musica-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/casa-da-musica.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "casa-guedes.webp": {
+      "source": "/images/casa-guedes.webp",
+      "sourceHash": "e1313f57faad0bb98598be279d4da7d894a057173fe6ff88c3797dc0b72e56f2",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/casa-guedes-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/casa-guedes-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/casa-guedes.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "casa-nanda-editorial.webp": {
+      "source": "/images/casa-nanda-editorial.webp",
+      "sourceHash": "d72dae7329cbd46e283765d02bb0e34784f7f973da9e4c751c6d75348aab22c4",
+      "width": 1920,
+      "height": 1440,
+      "candidates": [
+        {
+          "src": "/images/responsive/casa-nanda-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/casa-nanda-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/casa-nanda-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "clerigos-tower.webp": {
+      "source": "/images/clerigos-tower.webp",
+      "sourceHash": "b3dad34edb594cd2235b4c5fad5de3ee1496a4de77a4fe363a75073444ec990d",
+      "width": 1024,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/clerigos-tower-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/clerigos-tower-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/clerigos-tower.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "combi-coffee.webp": {
+      "source": "/images/combi-coffee.webp",
+      "sourceHash": "25de7fb4a2723e99c609997b7b29156bc529bb974b25a2932e41ee32636786c5",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/combi-coffee-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/combi-coffee-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/combi-coffee.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "conga-editorial.webp": {
+      "source": "/images/conga-editorial.webp",
+      "sourceHash": "33504d03324b71b69e0bd7b90ed2e5441a50ee88bb710b5e0391bef82d77f3ef",
+      "width": 900,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/conga-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/conga-editorial.webp",
+          "width": 900
+        }
+      ]
+    },
+    "curioso-editorial.webp": {
+      "source": "/images/curioso-editorial.webp",
+      "sourceHash": "be0704de9c804009c7f9d308a3350a228dbcc4b949327444b4e2b134646daa4e",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/curioso-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/curioso-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/curioso-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "espaco-porto-cruz-editorial.webp": {
+      "source": "/images/espaco-porto-cruz-editorial.webp",
+      "sourceHash": "f2ff23d2c8e50a9ac28c8eaa6ee697813aac0aa7790007ab0c85bf0ba7c0a8af",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/espaco-porto-cruz-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/espaco-porto-cruz-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/espaco-porto-cruz-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "estadio-dragao.webp": {
+      "source": "/images/estadio-dragao.webp",
+      "sourceHash": "e84be6034e0719d12387a4574e0343998f8631f309569f6fb60ee960046940d2",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/estadio-dragao-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/estadio-dragao-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/estadio-dragao.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "fiasco-editorial.webp": {
+      "source": "/images/fiasco-editorial.webp",
+      "sourceHash": "250615b661cd42eae75053642bb297ae718e7e94dc1c139db07649022f2b2c22",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/fiasco-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/fiasco-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/fiasco-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "foz-lighthouse.webp": {
+      "source": "/images/foz-lighthouse.webp",
+      "sourceHash": "423ad2af4a04e4145a24eceb192a71c08e1c7e3bb8ad26cfd73c0d1336bbe949",
+      "width": 1920,
+      "height": 2880,
+      "candidates": [
+        {
+          "src": "/images/responsive/foz-lighthouse-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/foz-lighthouse-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/foz-lighthouse-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "grahams-lodge.webp": {
+      "source": "/images/grahams-lodge.webp",
+      "sourceHash": "ce2eaa7aa8dab74ba17f0367493c9aaf4a41a4c4e5a6c53ce7d72fed5d1df950",
+      "width": 1024,
+      "height": 683,
+      "candidates": [
+        {
+          "src": "/images/responsive/grahams-lodge-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/grahams-lodge-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/grahams-lodge.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "jardim-do-morro.webp": {
+      "source": "/images/jardim-do-morro.webp",
+      "sourceHash": "259dd583fad128f4025348d589d50ff63a1f9fed9f85a1cd26a0739a478afd2b",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/jardim-do-morro-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/jardim-do-morro-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/jardim-do-morro-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "livraria-lello.webp": {
+      "source": "/images/livraria-lello.webp",
+      "sourceHash": "be9ad72df82955e9f70d88fb3b02592eb0e4f0224d4e31969830ee3adddee5ce",
+      "width": 683,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/livraria-lello-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/livraria-lello.webp",
+          "width": 683
+        }
+      ]
+    },
+    "manteigaria-editorial.webp": {
+      "source": "/images/manteigaria-editorial.webp",
+      "sourceHash": "1805c3883b4cde058beea0967edc6cf7bb53b1c3e47a6b7beb0aeea45cf0e6fe",
+      "width": 1920,
+      "height": 2560,
+      "candidates": [
+        {
+          "src": "/images/responsive/manteigaria-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/manteigaria-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/manteigaria-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "matosinhos-beach.webp": {
+      "source": "/images/matosinhos-beach.webp",
+      "sourceHash": "d3a31b9ba7f49925c0628579824d72a8ec95052376e36ba95ab1e1ac74f4e124",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/matosinhos-beach-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/matosinhos-beach-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/matosinhos-beach.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "matosinhos-market.webp": {
+      "source": "/images/matosinhos-market.webp",
+      "sourceHash": "a03b5cf50e505579410019512a8178ab3da1e7a85c6f6bf2aa56489dc4307b45",
+      "width": 683,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/matosinhos-market-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/matosinhos-market.webp",
+          "width": 683
+        }
+      ]
+    },
+    "mercado-bom-sucesso.webp": {
+      "source": "/images/mercado-bom-sucesso.webp",
+      "sourceHash": "c3ee2390a23c08f3e936f9bb1939406fbd9cb8d2ab3ce557670361e1232880ca",
+      "width": 1920,
+      "height": 1280,
+      "candidates": [
+        {
+          "src": "/images/responsive/mercado-bom-sucesso-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/mercado-bom-sucesso-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/mercado-bom-sucesso-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "mind-the-glass-editorial.webp": {
+      "source": "/images/mind-the-glass-editorial.webp",
+      "sourceHash": "70d9c60de9aa0a5986dbbbe077b37b030cbf2584a717c347f5a8801c12ca9c8c",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/mind-the-glass-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/mind-the-glass-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/mind-the-glass-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "neighborhood-bonfim.jpg": {
+      "source": "/images/neighborhood-bonfim.jpg",
+      "sourceHash": "9799938736db8653d13cd71287ecff74df6240f19c287bc06861b0304c5bb50d",
+      "width": 1800,
+      "height": 1195,
+      "candidates": [
+        {
+          "src": "/images/responsive/neighborhood-bonfim-480.jpg",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/neighborhood-bonfim-960.jpg",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/neighborhood-bonfim-1440.jpg",
+          "width": 1440
+        }
+      ]
+    },
+    "neighborhood-cedofeita.jpg": {
+      "source": "/images/neighborhood-cedofeita.jpg",
+      "sourceHash": "12086226c6b3172d95962ace338aef69bf6e3c594a1353db29081b6fe760cd37",
+      "width": 1800,
+      "height": 1350,
+      "candidates": [
+        {
+          "src": "/images/responsive/neighborhood-cedofeita-480.jpg",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/neighborhood-cedofeita-960.jpg",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/neighborhood-cedofeita-1440.jpg",
+          "width": 1440
+        }
+      ]
+    },
+    "o-gaveto-editorial.webp": {
+      "source": "/images/o-gaveto-editorial.webp",
+      "sourceHash": "cbf769c4206521d4ef296915d4e98f5ed5d940b665f93f61544aafd6172be855",
+      "width": 1920,
+      "height": 3621,
+      "candidates": [
+        {
+          "src": "/images/responsive/o-gaveto-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/o-gaveto-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/o-gaveto-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "palacio-cristal.webp": {
+      "source": "/images/palacio-cristal.webp",
+      "sourceHash": "d3c2ce30d432a8785148e1df749b91dc4e31bac82b87c394e3b195de7f43e942",
+      "width": 1920,
+      "height": 1261,
+      "candidates": [
+        {
+          "src": "/images/responsive/palacio-cristal-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/palacio-cristal-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/palacio-cristal-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "palacio-da-bolsa.webp": {
+      "source": "/images/palacio-da-bolsa.webp",
+      "sourceHash": "15ac1aecdbe326b1ce9407b8cf0884246eb3c2c1fa89105a4c6a1af6925fe3c9",
+      "width": 897,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/palacio-da-bolsa-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/palacio-da-bolsa.webp",
+          "width": 897
+        }
+      ]
+    },
+    "perola-do-bolhao.webp": {
+      "source": "/images/perola-do-bolhao.webp",
+      "sourceHash": "54a457ab29cb91a4c8cf7498a3ec641a72d170aafa3cb51bb94007ea56b03733",
+      "width": 1600,
+      "height": 900,
+      "candidates": [
+        {
+          "src": "/images/responsive/perola-do-bolhao-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/perola-do-bolhao-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/perola-do-bolhao-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "porto-cathedral.webp": {
+      "source": "/images/porto-cathedral.webp",
+      "sourceHash": "0a8a39d0310b57f95bc511b75644e9e6ed84a2a3e0ce17716c9338f2792726b2",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/porto-cathedral-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/porto-cathedral-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/porto-cathedral.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "porto-ribeira.webp": {
+      "source": "/images/porto-ribeira.webp",
+      "sourceHash": "50c57776131da659a6603146b83a7303b04c9e98899c82de0dcb2bcca42f550d",
+      "width": 1920,
+      "height": 1080,
+      "candidates": [
+        {
+          "src": "/images/responsive/porto-ribeira-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/porto-ribeira-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/porto-ribeira-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "prova-editorial.webp": {
+      "source": "/images/prova-editorial.webp",
+      "sourceHash": "6623bb7458202fe059a2ab5d9a02ef28b5c2a1b08f599f870d849313ae359d05",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/prova-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/prova-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/prova-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "ribeira-quays.webp": {
+      "source": "/images/ribeira-quays.webp",
+      "sourceHash": "d3e85a3fb1ecbfc0a1e6f313b7f49c0149516f5aa9b5662a8b6b4ac66c957cb5",
+      "width": 1024,
+      "height": 711,
+      "candidates": [
+        {
+          "src": "/images/responsive/ribeira-quays-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/ribeira-quays-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/ribeira-quays.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "royal-cocktail-club.webp": {
+      "source": "/images/royal-cocktail-club.webp",
+      "sourceHash": "6a81a2693c2c29c719bde10b1f9574faec254a047bb15c27cb43babd5b3937b3",
+      "width": 768,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/royal-cocktail-club-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/royal-cocktail-club.webp",
+          "width": 768
+        }
+      ]
+    },
+    "sala-de-prova-editorial.webp": {
+      "source": "/images/sala-de-prova-editorial.webp",
+      "sourceHash": "214a3140e26c54fbf11e676587b6c107797a84c1ff84e67760f544bdebfd0ac8",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/sala-de-prova-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/sala-de-prova-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/sala-de-prova-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "sao-bento-tiles.webp": {
+      "source": "/images/sao-bento-tiles.webp",
+      "sourceHash": "fc31516ba10f8922c18b96a7effaa67287d25eb2793ca5b63577632e35c259db",
+      "width": 1920,
+      "height": 1280,
+      "candidates": [
+        {
+          "src": "/images/responsive/sao-bento-tiles-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/sao-bento-tiles-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/sao-bento-tiles-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "serra-do-pilar.webp": {
+      "source": "/images/serra-do-pilar.webp",
+      "sourceHash": "baf3a52313f5acec684c0700afb56ad167cd6a0a7d86517f50e9e7f8a138e582",
+      "width": 1024,
+      "height": 683,
+      "candidates": [
+        {
+          "src": "/images/responsive/serra-do-pilar-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/serra-do-pilar-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/serra-do-pilar.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "serralves.webp": {
+      "source": "/images/serralves.webp",
+      "sourceHash": "92a72b65367ea808c828ddc745b884d6659e73ff0fb4af8a49193c8849ba5b57",
+      "width": 1024,
+      "height": 648,
+      "candidates": [
+        {
+          "src": "/images/responsive/serralves-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/serralves-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/serralves.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "taylors-cellars.webp": {
+      "source": "/images/taylors-cellars.webp",
+      "sourceHash": "914b00b710b6c14d26db7efa06a07866bd8993cfe03edebfc199b1388ad6e0cc",
+      "width": 1024,
+      "height": 651,
+      "candidates": [
+        {
+          "src": "/images/responsive/taylors-cellars-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/taylors-cellars-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/taylors-cellars.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "torto-editorial.webp": {
+      "source": "/images/torto-editorial.webp",
+      "sourceHash": "c0436d2f4f92fa322a21b029789047e5e577f15c0d1a3ec2be86cf5fbf92b61e",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/torto-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/torto-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/torto-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "yuko-tavern-editorial.webp": {
+      "source": "/images/yuko-tavern-editorial.webp",
+      "sourceHash": "7230bfcbc9a9390ddc8967175797999cca1067a85c2de7d314faa209bc4c2b2d",
+      "width": 1920,
+      "height": 2010,
+      "candidates": [
+        {
+          "src": "/images/responsive/yuko-tavern-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/yuko-tavern-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/yuko-tavern-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    }
+  }
+}

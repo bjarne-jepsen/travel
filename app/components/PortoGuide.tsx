@@ -120,10 +120,10 @@ function OrientationMap({
   onSelect: (slug: string) => void;
 }) {
   const core = items.filter((item) => item.coordinates.lng < -8.56 && item.coordinates.lng > -8.72);
-  const areaNames = new Map([
-    ...neighborhoods.map((item) => [item.slug, item.name] as const),
-    ["day-trips", "Day trips"] as const,
-  ]);
+  const outliers = items.filter((item) => !core.includes(item));
+  const areaNames = new Map<Place["areaId"], string>(
+    neighborhoods.map((item) => [item.slug, item.name]),
+  );
   const clusters = Array.from(
     core.reduce((map, item) => {
       const current = map.get(item.areaId) || [];
@@ -149,59 +149,75 @@ function OrientationMap({
   const maxLat = 41.195;
 
   return (
-    <div className="orientation-map" aria-label="Approximate orientation map of Porto places">
-      <div className="map-caption">
-        <span>Atlantic</span>
-        <span>Approximate orientation · select a marker</span>
-        <span>Campanhã</span>
-      </div>
-      <div className="river river-one" />
-      <div className="river river-two" />
-      <div className="map-label label-foz">FOZ</div>
-      <div className="map-label label-center">PORTO</div>
-      <div className="map-label label-gaia">GAIA</div>
-      <div className="map-cluster-list" aria-label="Map areas">
+    <>
+      <div className="orientation-map" aria-label="Approximate orientation map of Porto places">
+        <div className="map-caption">
+          <span>Atlantic</span>
+          <span>Approximate orientation · select a marker</span>
+          <span>Campanhã</span>
+        </div>
+        <div className="river river-one" />
+        <div className="river river-two" />
+        <div className="map-label label-foz">FOZ</div>
+        <div className="map-label label-center">PORTO</div>
+        <div className="map-label label-gaia">GAIA</div>
+        <div className="map-cluster-list" aria-label="Map areas">
+          {clusters.map((cluster) => (
+            <button
+              type="button"
+              className={selected === cluster.id ? "is-selected" : ""}
+              onClick={() => onSelect(cluster.id)}
+              aria-pressed={selected === cluster.id}
+              key={cluster.id}
+            >
+              <strong>{cluster.name}</strong>
+              <span>{cluster.items.length}</span>
+            </button>
+          ))}
+        </div>
         {clusters.map((cluster) => (
-          <button
-            type="button"
-            className={selected === cluster.id ? "is-selected" : ""}
-            onClick={() => onSelect(cluster.id)}
-            aria-pressed={selected === cluster.id}
-            key={cluster.id}
-          >
-            <strong>{cluster.name}</strong>
-            <span>{cluster.items.length}</span>
-          </button>
-        ))}
-      </div>
-      {clusters.map((cluster) => {
-        const left = ((cluster.lng - minLng) / (maxLng - minLng)) * 86 + 7;
-        const top = (1 - (cluster.lat - minLat) / (maxLat - minLat)) * 72 + 12;
-        return (
           <span
             className={`map-marker ${selected === cluster.id ? "is-selected" : ""}`}
-            style={{ left: `${left}%`, top: `${top}%` }}
+            style={{
+              left: `${((cluster.lng - minLng) / (maxLng - minLng)) * 86 + 7}%`,
+              top: `${(1 - (cluster.lat - minLat) / (maxLat - minLat)) * 72 + 12}%`,
+            }}
             aria-hidden="true"
             key={cluster.id}
           >
             <span>{cluster.items.length}</span>
           </span>
-        );
-      })}
-      {selectedCluster && (
-        <div className="map-preview" aria-live="polite">
-          <small>{selectedCluster.items.length} field notes</small>
-          <strong>{selectedCluster.name}</strong>
-          <div className="map-preview-links">
-            {selectedCluster.items.slice(0, 5).map((item) => (
+        ))}
+        {selectedCluster && (
+          <div className="map-preview" aria-live="polite">
+            <small>{selectedCluster.items.length} field notes</small>
+            <strong>{selectedCluster.name}</strong>
+            <div className="map-preview-links">
+              {selectedCluster.items.slice(0, 5).map((item) => (
+                <a href={internalUrl(`/places/${item.slug}`)} key={item.slug}>
+                  {item.name} <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+      {outliers.length > 0 && (
+        <aside className="map-outliers" aria-label="Places beyond the Porto map">
+          <div>
+            <small>Beyond Porto</small>
+            <strong>{outliers.length} {outliers.length === 1 ? "field note" : "field notes"} outside this map</strong>
+          </div>
+          <div>
+            {outliers.map((item) => (
               <a href={internalUrl(`/places/${item.slug}`)} key={item.slug}>
                 {item.name} <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
-        </div>
+        </aside>
       )}
-    </div>
+    </>
   );
 }
 
@@ -345,6 +361,7 @@ function ExploreView() {
   const [tag, setTag] = useState("");
   const [budget, setBudget] = useState<Budget | "All">("All");
   const [area, setArea] = useState("All");
+  const [neighborhood, setNeighborhood] = useState("All");
   const [layout, setLayout] = useState<Layout>("list");
   const [selected, setSelected] = useState<string | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("editorial");
@@ -364,7 +381,8 @@ function ExploreView() {
       const matchesTag = !tag || item.tags.includes(tag);
       const matchesBudget = budget === "All" || item.price === budget;
       const matchesArea = area === "All" || item.areaId === area;
-      return matchesQuery && matchesCategory && matchesTag && matchesBudget && matchesArea;
+      const matchesNeighborhood = neighborhood === "All" || item.neighborhood === neighborhood;
+      return matchesQuery && matchesCategory && matchesTag && matchesBudget && matchesArea && matchesNeighborhood;
     });
     if (sortMode === "nearby" && userLocation) {
       return [...filtered].sort(
@@ -373,7 +391,7 @@ function ExploreView() {
       );
     }
     return filtered;
-  }, [query, category, tag, budget, area, sortMode, userLocation]);
+  }, [query, category, tag, budget, area, neighborhood, sortMode, userLocation]);
 
   const sortNearby = () => {
     if (!navigator.geolocation) {
@@ -398,6 +416,7 @@ function ExploreView() {
     setTag("");
     setBudget("All");
     setArea("All");
+    setNeighborhood("All");
     setSortMode("editorial");
   };
 
@@ -405,6 +424,28 @@ function ExploreView() {
     ...neighborhoods.map((item) => ({ id: item.slug, name: item.name })),
     { id: "day-trips", name: "Day trips" },
   ];
+  const neighborhoodOptions = Array.from(
+    new Set(
+      places
+        .filter((item) => area === "All" || item.areaId === area)
+        .map((item) => item.neighborhood),
+    ),
+  ).sort();
+  const updateArea = (nextArea: string) => {
+    setArea(nextArea);
+    if (
+      neighborhood !== "All" &&
+      nextArea !== "All" &&
+      !places.some((item) => item.areaId === nextArea && item.neighborhood === neighborhood)
+    ) {
+      setNeighborhood("All");
+    }
+  };
+  const hasActiveFilters = Boolean(
+    query || category !== "All" || tag || budget !== "All" || area !== "All" || neighborhood !== "All",
+  );
+  const activeArea = areas.find((item) => item.id === area)?.name;
+  const activeTag = tagFilters.find(([value]) => value === tag)?.[1];
 
   return (
     <main id="main-content" className="view-shell explore-view">
@@ -442,12 +483,19 @@ function ExploreView() {
         </div>
         <div className="filter-selects">
           <label>
-            <span>Neighborhood</span>
-            <select value={area} onChange={(event) => setArea(event.target.value)}>
+            <span>Area</span>
+            <select value={area} onChange={(event) => updateArea(event.target.value)}>
               <option>All</option>
               {areas.map((item) => (
                 <option value={item.id} key={item.id}>{item.name}</option>
               ))}
+            </select>
+          </label>
+          <label>
+            <span>Neighborhood</span>
+            <select value={neighborhood} onChange={(event) => setNeighborhood(event.target.value)}>
+              <option>All</option>
+              {neighborhoodOptions.map((item) => <option key={item}>{item}</option>)}
             </select>
           </label>
           <label>
@@ -479,6 +527,21 @@ function ExploreView() {
           </div>
         </div>
       </section>
+
+      {hasActiveFilters && (
+        <section className="active-filter-bar" aria-label="Active filters">
+          <div>
+            <span>Active</span>
+            {query && <button type="button" onClick={() => setQuery("")}>Search: {query} ×</button>}
+            {category !== "All" && <button type="button" onClick={() => setCategory("All")}>{category} ×</button>}
+            {area !== "All" && <button type="button" onClick={() => setArea("All")}>{activeArea || area} ×</button>}
+            {neighborhood !== "All" && <button type="button" onClick={() => setNeighborhood("All")}>{neighborhood} ×</button>}
+            {budget !== "All" && <button type="button" onClick={() => setBudget("All")}>{budget} ×</button>}
+            {tag && <button type="button" onClick={() => setTag("")}>{activeTag || tag} ×</button>}
+          </div>
+          <button type="button" className="reset-filter-button" onClick={reset}>Reset all</button>
+        </section>
+      )}
 
       <div className="result-toolbar">
         <p>
@@ -713,7 +776,7 @@ function SavedView() {
           <section className="day-plan">
             {items.map((item, index) => (
               <article key={item.slug}>
-                <time>Saved {String(index + 1).padStart(2, "0")}</time>
+                <span className="saved-order">Saved {String(index + 1).padStart(2, "0")}</span>
                 <div className="plan-line"><i /><span /></div>
                 <div className="plan-card">
                   <small>{item.neighborhood} · {item.duration}</small>
@@ -843,14 +906,6 @@ export function PortoGuide() {
       if (viewLabels[next]) setView(next);
     };
     window.addEventListener("hashchange", onHash);
-    if (
-      "serviceWorker" in navigator &&
-      window.location.protocol !== "file:"
-    ) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // The site remains complete online when service-worker registration is unavailable.
-      });
-    }
     return () => {
       window.removeEventListener("porto-saved-change", sync);
       window.removeEventListener("hashchange", onHash);

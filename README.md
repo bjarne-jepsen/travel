@@ -21,10 +21,13 @@ The preview is served at `http://localhost:4173`.
 - `lib/` — shared types and portable URL/image helpers
 - `static-src/` — browser and server rendering entry points
 - `scripts/build-site.mjs` — the reproducible static build
+- `data/responsive-images.json` — generated image dimensions, hashes and valid browser candidates
 - `images/` — credited source images; generated responsive variants live in `images/responsive/`
 - `places/`, `about/`, root HTML, `assets/app.*`, `manifest.webmanifest`, and `sw.js` — generated deployable output
 
 Edit source and data, then run `npm run build`. Do not hand-edit generated route HTML or `assets/app.*`.
+
+When adding or replacing a source image, run `npm run images:build` once before the normal build. It updates only media whose source hash changed, never enlarges a source, removes stale candidates, and refreshes the responsive-image manifest. Normal builds validate those committed assets without re-encoding them, keeping binary output stable across machines.
 
 ## Content model
 

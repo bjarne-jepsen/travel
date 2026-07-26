@@ -5,10 +5,20 @@ import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import sharp from "sharp";
 import { places } from "../data/places.ts";
-import { generateResponsiveImages } from "./generate-responsive-images.mjs";
+import { validateResponsiveImages } from "./generate-responsive-images.mjs";
 
 const root = process.cwd();
 const canonicalOrigin = "https://porto.neonblack.dk";
+const responsiveImageManifest = JSON.parse(
+  fs.readFileSync(path.join(root, "data", "responsive-images.json"), "utf8"),
+);
+
+function socialImageFor(image) {
+  if (!image) return "/og.png";
+  const key = image.replace(/^\/+/, "").replace(/^images\//, "");
+  const candidates = responsiveImageManifest.images?.[key]?.candidates || [];
+  return candidates.at(-1)?.src || image;
+}
 
 const escapeHtml = (value = "") =>
   value
@@ -102,6 +112,7 @@ function writeServiceWorker() {
   const css = fs.readFileSync(path.join(root, "assets/app.css"));
   const version = crypto.createHash("sha256").update(app).update(css).digest("hex").slice(0, 10);
   const worker = `const CACHE = "porto-field-notes-${version}";
+const SAVED_CACHE = "porto-field-notes-saved-v1";
 const SHELL = [
   "/",
   "/index.html",
@@ -123,8 +134,45 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys
+    .filter((key) => key.startsWith("porto-field-notes-") && key !== CACHE && key !== SAVED_CACHE)
+    .map((key) => caches.delete(key)))));
   self.clients.claim();
+});
+
+async function syncSavedPlaces(entries) {
+  const cache = await caches.open(SAVED_CACHE);
+  const versionUrl = new URL("/__porto_saved_cache_version__", self.location.origin).href;
+  const cachedVersion = await cache.match(versionUrl);
+  const refresh = (await cachedVersion?.text()) !== CACHE;
+  const assets = new Set(entries
+    .flatMap((entry) => entry.assets)
+    .map((asset) => new URL(asset, self.location.origin).href));
+  const desired = new Set([...assets, versionUrl]);
+  const existing = await cache.keys();
+  await Promise.all(existing
+    .filter((request) => !desired.has(request.url))
+    .map((request) => cache.delete(request)));
+  let refreshComplete = true;
+  await Promise.all(Array.from(assets).map(async (url) => {
+    if (!refresh && await cache.match(url)) return;
+    try {
+      const response = await fetch(url);
+      if (response.ok) await cache.put(url, response);
+      else refreshComplete = false;
+    } catch {
+      refreshComplete = false;
+      // An optional image failure must not prevent the rest of the saved place from being cached.
+    }
+  }));
+  if (!refresh || refreshComplete) {
+    await cache.put(versionUrl, new Response(CACHE, { headers: { "content-type": "text/plain" } }));
+  }
+}
+
+self.addEventListener("message", (event) => {
+  if (event.data?.type !== "SYNC_SAVED_PLACES" || !Array.isArray(event.data.entries)) return;
+  event.waitUntil(syncSavedPlaces(event.data.entries));
 });
 
 self.addEventListener("fetch", (event) => {
@@ -148,7 +196,7 @@ self.addEventListener("fetch", (event) => {
 }
 
 async function main() {
-  await generateResponsiveImages();
+  await validateResponsiveImages();
   await generateIcons();
 
   for (const obsoleteMap of ["app.js.map", "app.css.map"]) {
@@ -213,7 +261,7 @@ async function main() {
         canonicalPath: `/places/${item.slug}/`,
         prefix: "../../",
         markup: renderRoute(`/places/${item.slug}`, "../../"),
-        image: item.image || "/og.png",
+        image: socialImageFor(item.image),
       }),
     );
   }

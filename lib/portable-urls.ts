@@ -1,4 +1,11 @@
+import responsiveImages from "../data/responsive-images.json";
+
 let staticPrefix = "";
+
+type ResponsiveCandidate = { src: string; width: number };
+type ResponsiveEntry = { candidates: ResponsiveCandidate[] };
+
+const imageManifest = responsiveImages.images as Record<string, ResponsiveEntry>;
 
 export function setStaticPrefix(prefix: string) {
   staticPrefix = prefix;
@@ -32,10 +39,13 @@ export function internalUrl(href: string) {
 }
 
 export function responsiveSrcSet(path: string) {
-  const clean = path.replace(/^\/+/, "");
-  const extension = clean.match(/\.[^.]+$/)?.[0] || "";
-  const stem = clean.slice(0, -extension.length).replace(/^images\//, "");
-  return [480, 960, 1440]
-    .map((width) => `${assetUrl(`/images/responsive/${stem}-${width}${extension}`)} ${width}w`)
-    .join(", ");
+  const candidates = responsiveImageCandidates(path);
+  return candidates.length
+    ? candidates.map(({ src, width }) => `${assetUrl(src)} ${width}w`).join(", ")
+    : undefined;
+}
+
+export function responsiveImageCandidates(path: string): ResponsiveCandidate[] {
+  const key = path.replace(/^\/+/, "").replace(/^images\//, "");
+  return imageManifest[key]?.candidates || [];
 }

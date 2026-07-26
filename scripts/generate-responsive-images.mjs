@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -5,28 +6,179 @@ import sharp from "sharp";
 const root = process.cwd();
 const sourceDir = path.join(root, "images");
 const outputDir = path.join(sourceDir, "responsive");
-const widths = [480, 960, 1440];
+const manifestPath = path.join(root, "data", "responsive-images.json");
+const targetWidths = [480, 960, 1440];
+const sourcePattern = /\.(webp|jpe?g)$/i;
+
+const hashFile = (filename) =>
+  crypto.createHash("sha256").update(fs.readFileSync(filename)).digest("hex");
+
+const sourceFiles = () =>
+  fs
+    .readdirSync(sourceDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && sourcePattern.test(entry.name))
+    .map((entry) => entry.name)
+    .sort();
+
+const readManifest = () => {
+  try {
+    return JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  } catch {
+    return { version: 1, images: {} };
+  }
+};
+
+const candidatePath = (stem, width, extension) =>
+  `/images/responsive/${stem}-${width}${extension}`;
+
+function desiredEntry(filename, metadata, sourceHash) {
+  const extension = path.extname(filename).toLowerCase();
+  const stem = path.basename(filename, extension);
+  const sourceWidth = metadata.width;
+  const sourceHeight = metadata.height;
+  if (!sourceWidth || !sourceHeight) throw new Error(`Could not read dimensions for ${filename}.`);
+
+  const generatedWidths = targetWidths.filter((width) => width < sourceWidth);
+  const candidates = generatedWidths.map((width) => ({
+    src: candidatePath(stem, width, extension),
+    width,
+  }));
+
+  if (sourceWidth <= targetWidths.at(-1) || candidates.length === 0) {
+    candidates.push({ src: `/images/${filename}`, width: sourceWidth });
+  }
+
+  return {
+    source: `/images/${filename}`,
+    sourceHash,
+    width: sourceWidth,
+    height: sourceHeight,
+    candidates,
+  };
+}
+
+const entryMatches = (current, desired) =>
+  current?.sourceHash === desired.sourceHash &&
+  current?.width === desired.width &&
+  current?.height === desired.height &&
+  JSON.stringify(current?.candidates) === JSON.stringify(desired.candidates) &&
+  desired.candidates.every((candidate) =>
+    candidate.src.startsWith("/images/responsive/")
+      ? fs.existsSync(path.join(root, candidate.src.replace(/^\/+/, "")))
+      : true,
+  );
+
+async function candidateFilesMatch(entry) {
+  for (const candidate of entry.candidates) {
+    if (!candidate.src.startsWith("/images/responsive/")) continue;
+    const filename = path.join(root, candidate.src.replace(/^\/+/, ""));
+    if (!fs.existsSync(filename)) return false;
+    if ((await sharp(filename).metadata()).width !== candidate.width) return false;
+  }
+  return true;
+}
+
+async function writeVariant(input, output, width, extension) {
+  const pipeline = sharp(input).resize({ width, withoutEnlargement: true });
+  if (extension === ".webp") await pipeline.webp({ quality: 78 }).toFile(output);
+  else await pipeline.jpeg({ quality: 82, mozjpeg: true }).toFile(output);
+}
 
 export async function generateResponsiveImages() {
   fs.mkdirSync(outputDir, { recursive: true });
-  const sources = fs
-    .readdirSync(sourceDir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && /\.(webp|jpe?g)$/i.test(entry.name))
-    .map((entry) => entry.name);
+  fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
+  const previous = readManifest();
+  const manifest = { version: 1, images: {} };
+  let generated = 0;
+  let reused = 0;
 
-  for (const filename of sources) {
+  for (const filename of sourceFiles()) {
     const extension = path.extname(filename).toLowerCase();
     const stem = path.basename(filename, extension);
     const input = path.join(sourceDir, filename);
-    for (const width of widths) {
-      const output = path.join(outputDir, `${stem}-${width}${extension}`);
-      const pipeline = sharp(input).resize({ width, withoutEnlargement: false });
-      if (extension === ".webp") await pipeline.webp({ quality: 78 }).toFile(output);
-      else await pipeline.jpeg({ quality: 82, mozjpeg: true }).toFile(output);
+    const desired = desiredEntry(filename, await sharp(input).metadata(), hashFile(input));
+    manifest.images[filename] = desired;
+
+    if (entryMatches(previous.images?.[filename], desired) && await candidateFilesMatch(desired)) {
+      reused += desired.candidates.filter((candidate) =>
+        candidate.src.startsWith("/images/responsive/"),
+      ).length;
+      continue;
+    }
+
+    for (const candidate of desired.candidates) {
+      if (!candidate.src.startsWith("/images/responsive/")) continue;
+      await writeVariant(
+        input,
+        path.join(root, candidate.src.replace(/^\/+/, "")),
+        candidate.width,
+        extension,
+      );
+      generated += 1;
     }
   }
 
-  console.log(`Generated ${sources.length * widths.length} responsive image variants.`);
+  const referenced = new Set(
+    Object.values(manifest.images).flatMap((entry) =>
+      entry.candidates
+        .filter((candidate) => candidate.src.startsWith("/images/responsive/"))
+        .map((candidate) => path.basename(candidate.src)),
+    ),
+  );
+  let removed = 0;
+  for (const filename of fs.readdirSync(outputDir)) {
+    if (sourcePattern.test(filename) && !referenced.has(filename)) {
+      fs.rmSync(path.join(outputDir, filename));
+      removed += 1;
+    }
+  }
+
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(
+    `Responsive media ready: ${generated} generated, ${reused} reused, ${removed} stale variants removed.`,
+  );
+}
+
+export async function validateResponsiveImages() {
+  const manifest = readManifest();
+  const files = sourceFiles();
+  const manifestFiles = Object.keys(manifest.images || {}).sort();
+  const errors = [];
+
+  if (JSON.stringify(files) !== JSON.stringify(manifestFiles)) {
+    errors.push("the source-image list does not match the manifest");
+  }
+
+  for (const filename of files) {
+    const input = path.join(sourceDir, filename);
+    const current = manifest.images?.[filename];
+    if (!current) continue;
+    const metadata = await sharp(input).metadata();
+    const desired = desiredEntry(filename, metadata, hashFile(input));
+    if (!entryMatches(current, desired)) {
+      errors.push(`${filename} has stale or missing responsive candidates`);
+      continue;
+    }
+    for (const candidate of current.candidates) {
+      const candidateFile = path.join(root, candidate.src.replace(/^\/+/, ""));
+      if (!fs.existsSync(candidateFile)) {
+        errors.push(`${candidate.src} is missing`);
+        continue;
+      }
+      const candidateMetadata = await sharp(candidateFile).metadata();
+      if (candidateMetadata.width !== candidate.width) {
+        errors.push(`${candidate.src} is ${candidateMetadata.width}px but advertised as ${candidate.width}px`);
+      }
+      if (candidate.width > current.width) {
+        errors.push(`${candidate.src} enlarges its ${current.width}px source`);
+      }
+    }
+  }
+
+  if (errors.length) {
+    throw new Error(`Responsive image validation failed:\n- ${errors.join("\n- ")}\nRun npm run images:build.`);
+  }
+  console.log(`Validated ${files.length} responsive image entries without re-encoding media.`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await generateResponsiveImages();

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { syncSavedPlaceCache } from "../../lib/saved-cache";
 
 const STORAGE_KEY = "porto-field-notes:saved";
 
@@ -17,6 +18,7 @@ export function getSavedPlaces(): string[] {
 export function setSavedPlaces(value: string[]) {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
   window.dispatchEvent(new CustomEvent("porto-saved-change", { detail: value }));
+  syncSavedPlaceCache(value);
 }
 
 export function SaveButton({
