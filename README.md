@@ -1,2 +1,33 @@
-# travel
-personal travel app
+# Porto Field Notes
+
+A source-driven, static Porto travel guide. React supplies the interactive planner, while every route is prerendered so the guide remains readable, linkable, and search-friendly before JavaScript runs.
+
+## Work locally
+
+```sh
+npm install
+npm run check
+npm run build
+npm run preview
+```
+
+The preview is served at `http://localhost:4173`.
+
+## Project map
+
+- `app/components/` — interactive guide, saved places, trip-base directions, and proximity sorting
+- `app/globals.css` — shared responsive design system
+- `data/` — the editorial place, neighborhood, and guide records
+- `lib/` — shared types and portable URL/image helpers
+- `static-src/` — browser and server rendering entry points
+- `scripts/build-site.mjs` — the reproducible static build
+- `images/` — credited source images; generated responsive variants live in `images/responsive/`
+- `places/`, `about/`, root HTML, `assets/app.*`, `manifest.webmanifest`, and `sw.js` — generated deployable output
+
+Edit source and data, then run `npm run build`. Do not hand-edit generated route HTML or `assets/app.*`.
+
+## Content model
+
+Each place keeps its editorial micro-neighborhood label for display and a canonical `areaId` for filtering and related recommendations. Ratings marked with `*` are editorial/community judgments, while official URLs and verification dates are kept separately. Time-sensitive details are intentionally phrased conservatively and should be reconfirmed with the linked source.
+
+Location-based sorting is opt-in and runs only in the visitor's browser. A saved trip base is stored only in that browser's local storage and is passed to Google Maps only when the visitor opens directions.
