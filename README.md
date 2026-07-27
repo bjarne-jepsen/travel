@@ -32,6 +32,6 @@ When adding or replacing a source image, run `npm run images:build` once before 
 
 ## Content model
 
-Each place keeps its editorial micro-neighborhood label for display and a canonical `areaId` for filtering and related recommendations. Ratings marked with `*` are editorial/community judgments, while official URLs and verification dates are kept separately. Time-sensitive details are intentionally phrased conservatively and should be reconfirmed with the linked source.
+Each place keeps its editorial micro-neighborhood label for display and a canonical `areaId` for filtering and related recommendations. Ratings marked with `*` are Porto Field Notes judgments, while official URLs and verification dates are kept separately. Optional entry-level `references` expose direct independent judgments or institutional context without blending either into operational verification. Time-sensitive details are intentionally phrased conservatively and should be reconfirmed with the linked official source.
 
 Location-based sorting is opt-in and runs only in the visitor's browser. A saved trip base is stored only in that browser's local storage and is passed to Google Maps only when the visitor opens directions.

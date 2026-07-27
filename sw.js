@@ -1,6 +1,6 @@
-const APP_VERSION = "a698fd7fb4";
-const MEDIA_VERSION = "366078624a";
-const CACHE = "porto-field-notes-a698fd7fb4";
+const APP_VERSION = "32bd08acc6";
+const MEDIA_VERSION = "6f637f9072";
+const CACHE = "porto-field-notes-32bd08acc6";
 const SAVED_CACHE = "porto-field-notes-saved-v1";
 const SHELL = [
   "/",

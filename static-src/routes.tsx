@@ -84,6 +84,20 @@ export function StaticPlaceDetail({ item }: { item: Place }) {
           <p className="eyebrow">Why it earns your time</p>
           <h2>The field note</h2>
           <p>{item.why}</p>
+          {item.references && item.references.length > 0 && (
+            <aside className="reference-panel" aria-labelledby={`references-${item.slug}`}>
+              <p className="eyebrow" id={`references-${item.slug}`}>Other lenses</p>
+              <ul>
+                {item.references.map((reference) => (
+                  <li key={`${reference.role}-${reference.url}`}>
+                    <span>{reference.role}</span>
+                    <a href={reference.url} target="_blank" rel="noreferrer">{reference.label} ↗</a>
+                    <p>{reference.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
           {item.caution && (
             <aside className="caution-box">
               <strong>Worth knowing</strong>
@@ -196,7 +210,7 @@ export function StaticAbout() {
           sources. Each field note shows its source and the date last reviewed. Opening hours,
           ticket prices, transport service, access routes and reservation policies change; the
           linked official source remains the final authority. The collection was last reviewed
-          on 25 July 2026.
+          on 26 July 2026.
         </p>
       </section>
       <section className="about-section">
@@ -211,27 +225,32 @@ export function StaticAbout() {
       <section className="about-section" id="sources">
         <h2>Sources & image credits</h2>
         <p>
-          Core references include <a href="https://visitporto.travel/en-GB/" target="_blank" rel="noreferrer">Visit Porto</a>,{" "}
+          Every field note keeps operational verification separate from editorial judgment.
+          Hours, prices, reservations, transport and access are checked against the venue or a
+          public authority. Core references include <a href="https://visitporto.travel/en-GB/" target="_blank" rel="noreferrer">Visit Porto</a>,{" "}
           <a href="https://www.visitportugal.com/en/content/top-10-porto" target="_blank" rel="noreferrer">Visit Portugal</a>,{" "}
-          <a href="https://smarttourism.cm-porto.pt/accessibility/" target="_blank" rel="noreferrer">Porto municipal accessibility</a>,{" "}
-          <a href="https://andante.pt/en/" target="_blank" rel="noreferrer">Andante</a> and{" "}
-          <a href="https://stcp.pt/en/" target="_blank" rel="noreferrer">STCP</a>, plus each venue’s official site. For Food, Bars and Shopping, discovery is cross-checked against independent editorial sources including the Michelin Guide*, Guia Repsol*, Time Out Porto*, Boa Cama Boa Mesa*, 50 Best Discovery*, Condé Nast Traveler*, Lonely Planet* and Falstaff*, alongside Porto de Tradição, Shop in Porto and Curioso Porto*. TheFork* and other user-generated platforms are treated as community signals or leads, never as the sole basis for inclusion.
+          <a href="https://www.patrimoniocultural.gov.pt/" target="_blank" rel="noreferrer">Património Cultural</a>,{" "}
+          <a href="https://en.metrodoporto.pt/" target="_blank" rel="noreferrer">Metro do Porto</a>,{" "}
+          <a href="https://andante.pt/en/" target="_blank" rel="noreferrer">Andante</a>,{" "}
+          <a href="https://stcp.pt/en/" target="_blank" rel="noreferrer">STCP</a> and each venue’s official site.
+        </p>
+        <p>
+          Selected entries add an “Other lenses” panel. Independent judgment links directly to
+          a place-specific selection, award or argued review from the <a href="https://guide.michelin.com/en/article/features/the-michelin-guide-101" target="_blank" rel="noreferrer">MICHELIN Guide</a>,{" "}
+          <a href="https://expresso.pt/boa-cama-boa-mesa/restaurantes-gastronomia/2026-04-21-premios-guia-boa-cama-boa-mesa-vitor-matos-e-o-chef-do-ano-2026-94e99206" target="_blank" rel="noreferrer">Boa Cama Boa Mesa</a> or{" "}
+          <a href="https://mesamarcada.com/" target="_blank" rel="noreferrer">Mesa Marcada</a>.
+          Institutional context links to the public record behind the place, including{" "}
+          <a href="https://www.ivdp.pt/en/" target="_blank" rel="noreferrer">IVDP</a>,{" "}
+          <a href="https://whc.unesco.org/en/list/755" target="_blank" rel="noreferrer">UNESCO</a>,{" "}
+          <a href="https://www.monumentos.gov.pt/" target="_blank" rel="noreferrer">SIPA</a>,{" "}
+          <a href="https://casadaarquitectura.pt/" target="_blank" rel="noreferrer">Casa da Arquitectura</a> and{" "}
+          <a href="https://fims.up.pt/" target="_blank" rel="noreferrer">FIMS</a>.
         </p>
         <p className="source-legend">
-          * Subjective editorial opinion or aggregated community consensus—not a factual or
-          objective endorsement. Operational details are verified separately with official sources.
-        </p>
-        <p className="source-links">
-          Further opinion sources:{" "}
-          <a href="https://www.theworlds50best.com/discovery/" target="_blank" rel="noreferrer">50 Best Discovery* ↗</a>
-          {" · "}
-          <a href="https://www.cntraveler.com/gallery/the-best-restaurants-in-porto-portugals-epicurean-gem" target="_blank" rel="noreferrer">Condé Nast Traveler* ↗</a>
-          {" · "}
-          <a href="https://www.lonelyplanet.com/articles/perfect-weekend-in-porto" target="_blank" rel="noreferrer">Lonely Planet* ↗</a>
-          {" · "}
-          <a href="https://www.falstaff.com/en/news/gourmet-in-porto-the-10-best-restaurants-bars-and-cafes" target="_blank" rel="noreferrer">Falstaff* ↗</a>
-          {" · "}
-          <a href="https://www.thefork.com/restaurants/porto-c434086" target="_blank" rel="noreferrer">TheFork* ↗</a>
+          These references are additional viewpoints, not ingredients in a score average. When
+          no suitable direct reference exists, the recommendation is plainly the judgment of
+          Porto Field Notes. User-review rankings, affiliate listicles and paid placement are
+          not cited as evidence.
         </p>
         <ul>
           <li>Ribeira & Dom Luís I Bridge — Dale Cruse, CC BY 4.0.</li>

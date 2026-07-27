@@ -23,6 +23,13 @@ export type AreaId =
   | "matosinhos-leca"
   | "day-trips";
 
+export interface PlaceReference {
+  role: "Independent judgment" | "Institutional context";
+  label: string;
+  detail: string;
+  url: string;
+}
+
 export interface Place {
   slug: string;
   name: string;
@@ -40,6 +47,7 @@ export interface Place {
   accessibility: string;
   officialUrl: string;
   source: string;
+  references?: PlaceReference[];
   tags: string[];
   directionsUrl: string;
   verified: string;

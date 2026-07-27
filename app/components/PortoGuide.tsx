@@ -957,7 +957,7 @@ export function PortoGuide() {
           <a href={internalUrl("/about#sources")}>Sources & image credits</a>
           <a href="https://visitporto.travel/en-GB/" target="_blank" rel="noreferrer">Official tourism ↗</a>
         </nav>
-        <small>Information last reviewed 25 July 2026. Always confirm time-sensitive details.</small>
+        <small>Information last reviewed 26 July 2026. Always confirm time-sensitive details.</small>
       </footer>
 
       <nav className="mobile-nav" aria-label="Mobile navigation">

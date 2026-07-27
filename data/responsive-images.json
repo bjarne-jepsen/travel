@@ -22,6 +22,26 @@
     }
   },
   "images": {
+    "adega-sao-nicolau-editorial.webp": {
+      "source": "/images/adega-sao-nicolau-editorial.webp",
+      "sourceHash": "7d62ceee06af3d1c7c9d64475d2396778444dabf1f433cc5a4f06dfc44404ac6",
+      "width": 1024,
+      "height": 681,
+      "candidates": [
+        {
+          "src": "/images/responsive/adega-sao-nicolau-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/adega-sao-nicolau-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/adega-sao-nicolau-editorial.webp",
+          "width": 1024
+        }
+      ]
+    },
     "aduela-editorial.webp": {
       "source": "/images/aduela-editorial.webp",
       "sourceHash": "b9232e6ce12dcb48f7969c0dee1bde5f66e191780e39beef020b7ef32326512a",
@@ -99,6 +119,46 @@
         {
           "src": "/images/cafe-santiago-editorial.webp",
           "width": 1024
+        }
+      ]
+    },
+    "cafeina-editorial.webp": {
+      "source": "/images/cafeina-editorial.webp",
+      "sourceHash": "19be870599d60fa4600ff6a2cf86ec7f0c178e259a982ef40f26ae94c7358b5c",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/cafeina-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/cafeina-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/cafeina-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "candelabro-editorial.webp": {
+      "source": "/images/candelabro-editorial.webp",
+      "sourceHash": "e632e169acb74ccc75b1009ae1faad00d1535eb8c79b4bfc3363b384db2f615d",
+      "width": 1600,
+      "height": 1067,
+      "candidates": [
+        {
+          "src": "/images/responsive/candelabro-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/candelabro-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/candelabro-editorial-1440.webp",
+          "width": 1440
         }
       ]
     },
@@ -242,6 +302,46 @@
         }
       ]
     },
+    "catraio-editorial.webp": {
+      "source": "/images/catraio-editorial.webp",
+      "sourceHash": "e742882df548fdb6e21059f613865e1fa84d1667900057796e6cddff8cc61757",
+      "width": 1600,
+      "height": 1600,
+      "candidates": [
+        {
+          "src": "/images/responsive/catraio-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/catraio-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/catraio-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "churchills-1982-bar-editorial.webp": {
+      "source": "/images/churchills-1982-bar-editorial.webp",
+      "sourceHash": "0f554c1c917ee052ec3364fb20fc0ba881469d5c6185f0548ffc3e3b27feb0da",
+      "width": 1600,
+      "height": 1067,
+      "candidates": [
+        {
+          "src": "/images/responsive/churchills-1982-bar-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/churchills-1982-bar-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/churchills-1982-bar-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
     "clerigos-tower.webp": {
       "source": "/images/clerigos-tower.webp",
       "sourceHash": "b3dad34edb594cd2235b4c5fad5de3ee1496a4de77a4fe363a75073444ec990d",
@@ -282,6 +382,26 @@
         }
       ]
     },
+    "confeitaria-do-bolhao-editorial.webp": {
+      "source": "/images/confeitaria-do-bolhao-editorial.webp",
+      "sourceHash": "39ff86de12b7196c9f3a70c19426ab88b0fe1af69a3cf28061fdb8e71a7a2142",
+      "width": 1600,
+      "height": 1067,
+      "candidates": [
+        {
+          "src": "/images/responsive/confeitaria-do-bolhao-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/confeitaria-do-bolhao-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/confeitaria-do-bolhao-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
     "conga-editorial.webp": {
       "source": "/images/conga-editorial.webp",
       "sourceHash": "33504d03324b71b69e0bd7b90ed2e5441a50ee88bb710b5e0391bef82d77f3ef",
@@ -295,6 +415,26 @@
         {
           "src": "/images/conga-editorial.webp",
           "width": 900
+        }
+      ]
+    },
+    "cozinha-das-flores-editorial.webp": {
+      "source": "/images/cozinha-das-flores-editorial.webp",
+      "sourceHash": "76fa5e7da0cfbefe8363be05635b7351edf81baff72fdf0a411324329ae1cfe0",
+      "width": 1600,
+      "height": 1583,
+      "candidates": [
+        {
+          "src": "/images/responsive/cozinha-das-flores-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/cozinha-das-flores-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/cozinha-das-flores-editorial-1440.webp",
+          "width": 1440
         }
       ]
     },
@@ -358,6 +498,82 @@
         }
       ]
     },
+    "euskalduna-studio-editorial.webp": {
+      "source": "/images/euskalduna-studio-editorial.webp",
+      "sourceHash": "1a006be6d7ee61faca6135adea84d6bd137505ab1940d464f20e0bee8f8873c7",
+      "width": 681,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/euskalduna-studio-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/euskalduna-studio-editorial.webp",
+          "width": 681
+        }
+      ]
+    },
+    "exuberante-editorial.webp": {
+      "source": "/images/exuberante-editorial.webp",
+      "sourceHash": "e7a2dff71d13c515a4095f2d3db1ac3b64f9b5df7229c8fc1f92a5b26c722411",
+      "width": 1600,
+      "height": 1169,
+      "candidates": [
+        {
+          "src": "/images/responsive/exuberante-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/exuberante-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/exuberante-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "fauno-editorial.webp": {
+      "source": "/images/fauno-editorial.webp",
+      "sourceHash": "59cf779429f6b540caedd0fad787cdfcc8fe669e48d74ec38d496fa1bfa38b13",
+      "width": 1600,
+      "height": 1488,
+      "candidates": [
+        {
+          "src": "/images/responsive/fauno-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/fauno-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/fauno-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "fava-editorial.webp": {
+      "source": "/images/fava-editorial.webp",
+      "sourceHash": "9c36023953632a4d057ea76c3802968fde9bdd8ab6913b26812b1cdea2a466f3",
+      "width": 1024,
+      "height": 683,
+      "candidates": [
+        {
+          "src": "/images/responsive/fava-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/fava-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/fava-editorial.webp",
+          "width": 1024
+        }
+      ]
+    },
     "fiasco-editorial.webp": {
       "source": "/images/fiasco-editorial.webp",
       "sourceHash": "250615b661cd42eae75053642bb297ae718e7e94dc1c139db07649022f2b2c22",
@@ -398,6 +614,46 @@
         }
       ]
     },
+    "gazela-editorial.webp": {
+      "source": "/images/gazela-editorial.webp",
+      "sourceHash": "ff3385477da44ba61373b03f4fbf7b9cf7eb80f23befee070c7fa193b5c97946",
+      "width": 1024,
+      "height": 680,
+      "candidates": [
+        {
+          "src": "/images/responsive/gazela-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/gazela-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/gazela-editorial.webp",
+          "width": 1024
+        }
+      ]
+    },
+    "genuino-editorial.webp": {
+      "source": "/images/genuino-editorial.webp",
+      "sourceHash": "d613c1ccda6ed0135c16c603cb1394f58d07906efcd7d34892803aa6572e580f",
+      "width": 1600,
+      "height": 1067,
+      "candidates": [
+        {
+          "src": "/images/responsive/genuino-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/genuino-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/genuino-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
     "grahams-lodge.webp": {
       "source": "/images/grahams-lodge.webp",
       "sourceHash": "ce2eaa7aa8dab74ba17f0367493c9aaf4a41a4c4e5a6c53ce7d72fed5d1df950",
@@ -415,6 +671,22 @@
         {
           "src": "/images/grahams-lodge.webp",
           "width": 1024
+        }
+      ]
+    },
+    "gruta-editorial.webp": {
+      "source": "/images/gruta-editorial.webp",
+      "sourceHash": "7d6051e09b34f543eb466873cf8b6bfd8d46782c20bc25430c72fad704792a79",
+      "width": 768,
+      "height": 1024,
+      "candidates": [
+        {
+          "src": "/images/responsive/gruta-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/gruta-editorial.webp",
+          "width": 768
         }
       ]
     },
@@ -550,6 +822,42 @@
         }
       ]
     },
+    "mirajazz-editorial.webp": {
+      "source": "/images/mirajazz-editorial.webp",
+      "sourceHash": "282b5955f41aca221356def6b6a562ab642677f5a266d8cf228209f5a0a9d8c2",
+      "width": 807,
+      "height": 996,
+      "candidates": [
+        {
+          "src": "/images/responsive/mirajazz-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/mirajazz-editorial.webp",
+          "width": 807
+        }
+      ]
+    },
+    "mito-editorial.webp": {
+      "source": "/images/mito-editorial.webp",
+      "sourceHash": "c974bb0053b6cadb62893cde37b2376a845723723262602b8c08c0f2b4a504ad",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/mito-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/mito-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/mito-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
     "neighborhood-bonfim.jpg": {
       "source": "/images/neighborhood-bonfim.jpg",
       "sourceHash": "9799938736db8653d13cd71287ecff74df6240f19c287bc06861b0304c5bb50d",
@@ -610,6 +918,46 @@
         }
       ]
     },
+    "oficina-porto-editorial.webp": {
+      "source": "/images/oficina-porto-editorial.webp",
+      "sourceHash": "bac1b79ab71c64517f19a4391f80d1c955501f824309f1a6f5893db99fd21480",
+      "width": 1600,
+      "height": 1413,
+      "candidates": [
+        {
+          "src": "/images/responsive/oficina-porto-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/oficina-porto-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/oficina-porto-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "oma-editorial.webp": {
+      "source": "/images/oma-editorial.webp",
+      "sourceHash": "c90c27443d22a365227d68adc9dab9730cd828c01bdfbb070b949739c0651297",
+      "width": 1600,
+      "height": 1486,
+      "candidates": [
+        {
+          "src": "/images/responsive/oma-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/oma-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/oma-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
     "palacio-cristal.webp": {
       "source": "/images/palacio-cristal.webp",
       "sourceHash": "d3c2ce30d432a8785148e1df749b91dc4e31bac82b87c394e3b195de7f43e942",
@@ -643,6 +991,46 @@
         {
           "src": "/images/palacio-da-bolsa.webp",
           "width": 897
+        }
+      ]
+    },
+    "patio-44-editorial.webp": {
+      "source": "/images/patio-44-editorial.webp",
+      "sourceHash": "f447058a92dba4deb3aec130c05c382b47a7af6c47733884c3b5795f20752f6f",
+      "width": 1600,
+      "height": 1277,
+      "candidates": [
+        {
+          "src": "/images/responsive/patio-44-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/patio-44-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/patio-44-editorial-1440.webp",
+          "width": 1440
+        }
+      ]
+    },
+    "pedro-lemos-editorial.webp": {
+      "source": "/images/pedro-lemos-editorial.webp",
+      "sourceHash": "e09f2db210697d8428985a98515265bca823b816a8cebe04f5eb5a4dc9ebaf7e",
+      "width": 1024,
+      "height": 683,
+      "candidates": [
+        {
+          "src": "/images/responsive/pedro-lemos-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/pedro-lemos-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/pedro-lemos-editorial.webp",
+          "width": 1024
         }
       ]
     },
@@ -842,6 +1230,26 @@
         }
       ]
     },
+    "taberna-dos-mercadores-editorial.webp": {
+      "source": "/images/taberna-dos-mercadores-editorial.webp",
+      "sourceHash": "96ed0cc79723539f418a2d1f0952f2b88e5db33cc5b399f0f56b093ef2c73994",
+      "width": 1024,
+      "height": 768,
+      "candidates": [
+        {
+          "src": "/images/responsive/taberna-dos-mercadores-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/taberna-dos-mercadores-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/taberna-dos-mercadores-editorial.webp",
+          "width": 1024
+        }
+      ]
+    },
     "taylors-cellars.webp": {
       "source": "/images/taylors-cellars.webp",
       "sourceHash": "914b00b710b6c14d26db7efa06a07866bd8993cfe03edebfc199b1388ad6e0cc",
@@ -859,6 +1267,26 @@
         {
           "src": "/images/taylors-cellars.webp",
           "width": 1024
+        }
+      ]
+    },
+    "terraplana-editorial.webp": {
+      "source": "/images/terraplana-editorial.webp",
+      "sourceHash": "b60ce8f53d263e691248ed6d544a486400b07e9f74814646cd40ccab87aeaf29",
+      "width": 1600,
+      "height": 1200,
+      "candidates": [
+        {
+          "src": "/images/responsive/terraplana-editorial-480.webp",
+          "width": 480
+        },
+        {
+          "src": "/images/responsive/terraplana-editorial-960.webp",
+          "width": 960
+        },
+        {
+          "src": "/images/responsive/terraplana-editorial-1440.webp",
+          "width": 1440
         }
       ]
     },

@@ -2455,6 +2455,53 @@ img {
   line-height: 1.55;
 }
 
+.reference-panel {
+  margin-top: 42px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ink);
+}
+
+.reference-panel > .eyebrow {
+  margin: 0 0 16px;
+}
+
+.reference-panel ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 14px;
+  list-style: none;
+}
+
+.reference-panel li {
+  display: grid;
+  padding: 16px;
+  border: 1px solid var(--ink);
+  background: var(--paper-light);
+}
+
+.reference-panel li > span {
+  color: var(--wine);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reference-panel a {
+  width: fit-content;
+  margin-top: 7px;
+  border-bottom: 1px solid currentColor;
+  font-weight: 800;
+}
+
+.reference-panel li > p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .caution-box {
   padding: 20px;
   border-left: 5px solid var(--terracotta);
