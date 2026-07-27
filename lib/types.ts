@@ -9,8 +9,7 @@ export type PlaceCategory =
   | "Nature"
   | "Shopping"
   | "Nightlife"
-  | "Experience"
-  | "Day trip";
+  | "Experience";
 
 export type AreaId =
   | "ribeira-se"
@@ -20,8 +19,7 @@ export type AreaId =
   | "boavista-serralves"
   | "foz-atlantic"
   | "gaia"
-  | "matosinhos-leca"
-  | "day-trips";
+  | "matosinhos-leca";
 
 export interface PlaceReference {
   role: "Independent judgment" | "Institutional context";
@@ -41,6 +39,7 @@ export interface Place {
   coordinates: { lat: number; lng: number };
   why: string;
   bestTime: string;
+  closedOn?: string;
   duration: string;
   price: Budget;
   reservation: string;
@@ -65,7 +64,7 @@ export interface Place {
 }
 
 export interface Neighborhood {
-  slug: Exclude<AreaId, "day-trips">;
+  slug: AreaId;
   name: string;
   kicker: string;
   character: string;

@@ -1,6 +1,6 @@
 import type { Place } from "../lib/types";
 
-const verified = "26 July 2026";
+const defaultVerified = "26 July 2026";
 
 const referenceUrls = {
   bcbm2025:
@@ -19,12 +19,12 @@ const directions = (name: string, address: string) =>
     `${name}, ${address}, Portugal`,
   )}&travelmode=walking`;
 
-type PlaceInput = Omit<Place, "directionsUrl" | "verified">;
+type PlaceInput = Omit<Place, "directionsUrl" | "verified"> & { verified?: string };
 
 const place = (item: PlaceInput): Place => ({
   ...item,
   directionsUrl: directions(item.name, item.address),
-  verified,
+  verified: item.verified ?? defaultVerified,
 });
 
 export const places: Place[] = [
@@ -505,6 +505,7 @@ export const places: Place[] = [
     coordinates: { lat: 41.1479, lng: -8.6217 },
     why: "The sculpture, painting and decorative-arts collections give essential depth beyond Porto’s street architecture.",
     bestTime: "A rainy weekday afternoon",
+    closedOn: "Mondays",
     duration: "90–150 min",
     price: "€",
     reservation: "Usually not required",
@@ -512,6 +513,7 @@ export const places: Place[] = [
       "Adapted access and lifts are available; arrange passenger drop-off in advance if needed.",
     officialUrl: "https://museusoaresdosreis.gov.pt/visita/",
     source: "Museu Nacional Soares dos Reis — official visitor page",
+    verified: "27 July 2026",
     tags: ["culture", "rainy-day", "accessible", "solo"],
   }),
   place({
@@ -526,6 +528,7 @@ export const places: Place[] = [
     coordinates: { lat: 41.1476, lng: -8.6324 },
     why: "It adds industrial and everyday history to a city often told only through churches and wine.",
     bestTime: "Late morning, paired with a river walk",
+    closedOn: "Mondays",
     duration: "60–90 min",
     price: "€",
     reservation: "Not normally required",
@@ -533,6 +536,7 @@ export const places: Place[] = [
       "The museum provides adapted access; verify the current route and any lift outages before travel.",
     officialUrl: "https://www.museudocarroelectrico.pt/",
     source: "Museu do Carro Eléctrico — official site",
+    verified: "27 July 2026",
     tags: ["culture", "family", "rainy-day", "accessible"],
   }),
   place({
@@ -599,6 +603,7 @@ export const places: Place[] = [
     coordinates: { lat: 41.1498, lng: -8.6068 },
     why: "It remains the clearest place to understand northern ingredients, market rhythms and Porto’s everyday appetite.",
     bestTime: "Weekday morning before lunch traffic",
+    closedOn: "Sundays and public holidays",
     duration: "45–90 min",
     price: "€",
     reservation: "None for the market; individual venues vary",
@@ -606,6 +611,7 @@ export const places: Place[] = [
       "Step-free entrances, lifts and adapted facilities are part of the renovated market.",
     officialUrl: "https://mercadobolhao.pt/en/",
     source: "Mercado do Bolhão — official site",
+    verified: "27 July 2026",
     tags: ["food", "shopping", "rainy-day", "accessible", "family", "budget"],
     rating: 4.5,
     image: "/images/bolhao.webp",
@@ -1313,12 +1319,14 @@ export const places: Place[] = [
     coordinates: { lat: 41.1878, lng: -8.6932 },
     why: "It makes a natural anchor for a coastal day and offers a less polished counterpoint to Bolhão.",
     bestTime: "Morning through early lunch; avoid market-quiet days",
+    closedOn: "Sundays",
     duration: "45–90 min",
     price: "€",
     reservation: "None; nearby restaurants may need booking",
     accessibility: "Modern market circulation is generally broad; confirm current lift access.",
     officialUrl: "https://www.cm-matosinhos.pt/pages/426?poi_id=8062",
     source: "Matosinhos municipality",
+    verified: "27 July 2026",
     tags: ["food", "shopping", "hidden-gem", "accessible", "budget"],
     rating: 4.5,
     image: "/images/matosinhos-market.webp",
@@ -1365,27 +1373,6 @@ export const places: Place[] = [
     imageLicense: "CC BY-SA 2.0",
     imageLicenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     caution: "Atlantic water is cold and conditions change quickly; follow lifeguard flags and seasonal access rules.",
-  }),
-  place({
-    slug: "guimaraes",
-    name: "Guimarães Historic Centre",
-    category: "Day trip",
-    summary:
-      "A compact medieval center, castle and palace linked by a direct urban rhythm that suits a train day trip.",
-    neighborhood: "Guimarães",
-    areaId: "day-trips",
-    address: "Largo da Oliveira, 4800-438 Guimarães",
-    coordinates: { lat: 41.4437, lng: -8.2923 },
-    why: "It adds Portugal’s foundation story without exhausting transfers or requiring a car.",
-    bestTime: "Weekday; take an early direct train from Porto",
-    duration: "Full day",
-    price: "€€",
-    reservation: "Reserve long-distance plans only if your chosen train requires it; palace tickets vary",
-    accessibility:
-      "Historic-center paving is uneven; major monuments have different access constraints. Plan a shorter, flatter route if needed.",
-    officialUrl: "https://www.visitguimaraes.travel/",
-    source: "Visit Guimarães — official tourism",
-    tags: ["day-trip", "culture", "architecture", "family", "solo"],
   }),
   place({
     slug: "the-royal-cocktail-club",
@@ -2459,12 +2446,14 @@ export const places: Place[] = [
     coordinates: { lat: 41.18272, lng: -8.68816 },
     why: "It supplies the missing framework for understanding the Siza and Souto de Moura buildings encountered along the coast, rather than treating them as isolated photo stops.",
     bestTime: "Before a Matosinhos lunch; check the current exhibition calendar",
+    closedOn: "Mondays",
     duration: "60–120 min",
     price: "€",
     reservation: "Not usually required for exhibitions; book guided visits ahead",
     accessibility: "The adapted industrial complex provides step-free public circulation; confirm exhibition-specific arrangements directly.",
     officialUrl: "https://casadaarquitectura.pt/en/paginas/horarios-bilheteira-e-contactos/",
     source: "Casa da Arquitectura — official visitor information",
+    verified: "27 July 2026",
     references: [
       {
         role: "Institutional context",
@@ -2486,12 +2475,14 @@ export const places: Place[] = [
     coordinates: { lat: 41.15318, lng: -8.64131 },
     why: "The combination of science museum, historic house and garden works equally well for families, rain breaks and a slower afternoon near Serralves.",
     bestTime: "Late morning or early afternoon; check gallery and garden hours separately",
+    closedOn: "Mondays (gallery only; the botanical garden opens daily)",
     duration: "90–150 min",
     price: "€",
     reservation: "Individual visits are generally walk-in; activities may require booking",
     accessibility: "The museum provides modern visitor circulation; garden paths vary in gradient and surface. Confirm current provisions directly.",
     officialUrl: "https://mhnc.up.pt/pt/landingpages/detalhe.php?id=2",
     source: "University of Porto Natural History and Science Museum",
+    verified: "27 July 2026",
     references: [
       {
         role: "Institutional context",

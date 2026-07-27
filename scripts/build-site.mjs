@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { build } from "esbuild";
 import sharp from "sharp";
+import { guides } from "../data/guides.ts";
 import { places } from "../data/places.ts";
 import { validateResponsiveImages } from "./generate-responsive-images.mjs";
 
@@ -254,7 +255,7 @@ async function main() {
   });
   const { renderRoute } = await import(`${pathToFileURL(renderBundle).href}?v=${Date.now()}`);
 
-  const homeDescription = `${places.length} carefully chosen places, eight neighborhoods and 12 routes—edited for the hours between the landmarks.`;
+  const homeDescription = `${places.length} carefully chosen places, eight neighborhoods and ${guides.length} routes—edited for the hours between the landmarks.`;
   fs.writeFileSync(
     path.join(root, "index.html"),
     pageShell({

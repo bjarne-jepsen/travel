@@ -110,6 +110,7 @@ export function StaticPlaceDetail({ item }: { item: Place }) {
           <h2>Practical details</h2>
           <dl className="detail-facts">
             <div><dt>Best time</dt><dd>{item.bestTime}</dd></div>
+            {item.closedOn && <div><dt>Usually closed</dt><dd>{item.closedOn}</dd></div>}
             <div><dt>Allow</dt><dd>{item.duration}</dd></div>
             <div><dt>Price indication</dt><dd>{item.price}</dd></div>
             {item.rating && <div><dt>Field Notes rating*</dt><dd className="detail-rating">{item.rating.toFixed(1)} / 5</dd></div>}
@@ -209,8 +210,8 @@ export function StaticAbout() {
           Facts are checked first against official venue, municipal, transport and tourism
           sources. Each field note shows its source and the date last reviewed. Opening hours,
           ticket prices, transport service, access routes and reservation policies change; the
-          linked official source remains the final authority. The collection was last reviewed
-          on 26 July 2026.
+          linked official source remains the final authority. Review dates are maintained per
+          record so a recently checked venue does not imply that every entry was checked that day.
         </p>
       </section>
       <section className="about-section">

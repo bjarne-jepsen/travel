@@ -24,13 +24,11 @@ const categoryFilters: Array<PlaceCategory | "All"> = [
   "Shopping",
   "Nightlife",
   "Experience",
-  "Day trip",
 ];
 
 const tagFilters = [
   ["hidden-gem", "Hidden gems"],
   ["free", "Free"],
-  ["rainy-day", "Rainy day"],
   ["accessible", "Accessible"],
   ["family", "Family"],
   ["romantic", "Romantic"],
@@ -420,10 +418,7 @@ function ExploreView() {
     setSortMode("editorial");
   };
 
-  const areas = [
-    ...neighborhoods.map((item) => ({ id: item.slug, name: item.name })),
-    { id: "day-trips", name: "Day trips" },
-  ];
+  const areas = neighborhoods.map((item) => ({ id: item.slug, name: item.name }));
   const neighborhoodOptions = Array.from(
     new Set(
       places

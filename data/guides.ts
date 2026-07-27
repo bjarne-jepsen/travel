@@ -168,13 +168,4 @@ export const guides: Guide[] = [
     ],
     note: "Book one cellar only. Gaia’s slopes are real; a downhill-biased route or short taxi protects the evening.",
   },
-  {
-    slug: "guimaraes-day-trip",
-    title: "One worthwhile day trip",
-    eyebrow: "Guimarães by train",
-    duration: "Full day",
-    summary: "A coherent historic center, castle and palace without the logistics of a car-based regional circuit.",
-    placeSlugs: ["guimaraes"],
-    note: "Check the current CP Urbanos timetable the evening before and leave margin for the return train.",
-  },
 ];
